@@ -12,6 +12,7 @@ Skills that Direk Sethi uses daily with Claude Code and Codex. Each folder is a 
 | [steel-browser](steel-browser/SKILL.md) | Drives a self-hosted Steel Browser through the agent-browser CLI, with a hand-off to a human for logins, 2FA and captchas. |
 | [slack-reply-drafts](slack-reply-drafts/SKILL.md) | Drafts Slack replies in your own writing style, with a separate learned profile per conversation. Read-only: it never sends. |
 | [generate-docs](generate-docs/SKILL.md) | Turns a repository into code-verified Markdown documentation and a branded PDF with linked contents and bookmarks. |
+| [seo-geo-playbook](seo-geo-playbook/SKILL.md) | A complete technical SEO and GEO pass for any site or shop: head tags, connected schema.org graphs with per-variant offers, preview cards, robots.txt for AI crawlers, llms.txt, sitemaps, IndexNow, Merchant Center and OpenAI feeds, account set-up, and a check script that fails on anything that drops pages from search. |
 | [video-finish](video-finish/SKILL.md) | Finishes a talking-head or screen-recording video with ffmpeg: tightened pauses, retiming to narration, punch-in zooms and word-highlight captions. |
 
 ## Install
@@ -42,6 +43,7 @@ Keep each folder intact: the instructions refer to scripts by paths relative to 
 | steel-browser | A running [Steel Browser](https://github.com/steel-dev/steel-browser) instance, the [agent-browser](https://github.com/vercel-labs/agent-browser) CLI, `bash`, and `STEEL_CDP` set to the instance's CDP endpoint. |
 | slack-reply-drafts | Python 3.9 or later on Linux or macOS, `bash`, `curl`, and a Slack user token in `SLACK_USER_TOKEN` with read scopes only. |
 | generate-docs | Python 3.9 or later. See the skill for the PDF toolchain it expects. |
+| seo-geo-playbook | Node 18 or later for the two scripts. No dependencies. |
 | video-finish | `ffmpeg` with libx264 and libass, Python 3.9 or later, and a clone of [talking-head-video-tools](https://github.com/direksethi/talking-head-video-tools). |
 
 ### slack-reply-drafts configuration
@@ -54,6 +56,7 @@ The workspace id, user id, data directory and permalink host come from `~/.confi
 
 ```bash
 python3 slack-reply-drafts/scripts/test_collect.py
+node seo-geo-playbook/scripts/seo-check.mjs --site https://example.com   # against a live site
 ```
 
 ## License
